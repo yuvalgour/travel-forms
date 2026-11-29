@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>טפסי נסיעה לחו"ל</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="theme-color" content="#111111">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img src="img/logo.png" alt="סמל הטייסת" width="88" height="88">
+        <div>
+          <h1>טפסי נסיעה לחו"ל בתפקיד</h1>
+          <p class="lead">עונים על השאלות, ומקבלים את הטופס הרשמי ממולא וחתום, מוכן להגשה.</p>
+        </div>
+      </div>
+      <p class="privacy">🔒 כל המילוי מתבצע במחשב שלך. שום פרט, כולל פרטי האשראי, לא נשלח לשום מקום ולא נשמר.</p>
+    </header>
+
+    <form id="app" novalidate autocomplete="on">
+
+      <!-- 1. Which forms -->
+      <section class="card">
+        <h2><span class="num">1</span> איזה טופס צריך?</h2>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="want" value="commitment" checked>
+            <span class="choice-body">
+              <strong>טופס משיכת אש״ל</strong>
+              <small>הקצאה בכרטיס אשראי – ממלאים לפני הטיסה</small>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="want" value="settlement">
+            <span class="choice-body">
+              <strong>התחשבנות אחרי הנסיעה</strong>
+              <small>פירוט הוצאות – ממלאים אחרי החזרה</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Personal -->
+      <section class="card">
+        <h2><span class="num">2</span> פרטים אישיים</h2>
+        <div class="grid">
+          <label>שם מלא <input name="name" autocomplete="name" required></label>
+          <label>מספר תעודת זהות <input name="idNum" inputmode="numeric" maxlength="9" required>
+            <span class="hint" data-hint="idNum"></span></label>
+          <label>דרגה <input name="rank"></label>
+          <label data-show="settlement">תפקיד <input name="role"></label>
+          <label>טלפון נייד <input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+          <label>כתובת מייל <input name="email" type="email" autocomplete="email" dir="ltr"></label>
+        </div>
+        <label class="remember"><input type="checkbox" id="remember"> לזכור את הפרטים האישיים במחשב הזה (בלי פרטי בנק ואשראי)</label>
+      </section>
+
+      <!-- 3. Trip -->
+      <section class="card">
+        <h2><span class="num">3</span> פרטי הנסיעה</h2>
+        <div class="grid">
+          <label class="wide">יעד <input name="destination" placeholder="למשל: פריז, צרפת"></label>
+          <label>תאריך יציאה מהארץ <input name="depDate" type="date"></label>
+          <label>שעת המראה <input name="depTime" type="time"></label>
+          <label>תאריך חזרה לארץ <input name="retDate" type="date"></label>
+          <label>שעת נחיתה <input name="retTime" type="time"></label>
+        </div>
+      </section>
+
+      <!-- 4. Commitment form: bank + card -->
+      <section class="card" data-show="commitment">
+        <h2><span class="num">4</span> חשבון בנק וכרטיס אשראי <small class="tag">לטופס משיכת אש״ל</small></h2>
+        <details class="help">
+          <summary>📘 מדריך לכרטיס האשראי הצבאי</summary>
+          <div class="help-body">
+            <div class="video">
+              <iframe data-src="https://www.youtube-nocookie.com/embed/4RNLYurCGIQ?rel=0" title="סרטון הדרכה: הנפקת כרטיס חשכ״ל"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <a class="help-link" href="guides/card-guide.pdf" target="_blank" rel="noopener">
+              <span class="help-icon">📄</span><span><strong>מדריך למחזיקי כרטיס – אפליקציית כאל</strong><small>קובץ PDF</small></span></a>
+          </div>
+        </details>
+        <div class="grid">
+          <label>בנק <input name="bank" list="banks"></label>
+          <label>סניף <input name="branch" inputmode="numeric"></label>
+          <label>מספר חשבון <input name="account" inputmode="numeric" dir="ltr"></label>
+        </div>
+        <div class="must" id="bankNotice">
+          <p><strong>⚠️ חובה: טופס אישור ניהול חשבון בנק</strong><br>
+            בנוסף לטופס הזה, צריך לשלוח לקצין הסימולטורים גם <strong>טופס אישור ניהול חשבון בנק</strong>.</p>
+          <label class="must-check"><input type="checkbox" id="bankAck"> קראתי, ואשלח גם טופס אישור ניהול חשבון בנק לקצין הסימולטורים</label>
+        </div>
+        <p class="optional-note">🔒 <strong>פרטי האשראי הם חלק מחייב בטופס,</strong> אבל אתם בוחרים איך למלא אותם:<br>
+          אפשר להקליד אותם כאן, או להשאיר את השדות ריקים ולכתוב אותם ידנית בקובץ אחרי ההורדה.<br>
+          <small>הפרטים לא נשלחים ולא נשמרים בשום מקום, אבל אם אתם מעדיפים שלא להקליד אותם באתר – זו האפשרות השנייה.</small></p>
+        <p class="note">כרטיס אשראי פרטי – לא כרטיס שהונפק ע"י משרד הביטחון.</p>
+        <div class="grid">
+          <label class="wide">מספר כרטיס אשראי <input name="cardNumber" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="0000 0000 0000 0000">
+            <span class="hint" data-hint="cardNumber"></span></label>
+          <label>סוג כרטיס
+            <select name="cardType">
+              <option value=""></option>
+              <option>ויזה</option><option>מאסטרקארד</option><option>ישראכרט</option>
+              <option>אמריקן אקספרס</option><option>דיינרס</option><option>אחר</option>
+            </select></label>
+          <label>תוקף <input name="cardExpiry" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="MM/YY" maxlength="5"></label>
+          <label>CVV <input name="cvv" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="4"></label>
+        </div>
+        <datalist id="banks">
+          <option>לאומי</option><option>הפועלים</option><option>דיסקונט</option><option>מזרחי טפחות</option>
+          <option>הבינלאומי</option><option>מרכנתיל</option><option>יהב</option><option>ירושלים</option>
+          <option>מסד</option><option>אוצר החייל</option><option>וואן זירו</option>
+        </datalist>
+      </section>
+
+      <!-- 5. Settlement form: advance + expenses -->
+      <section class="card" data-show="settlement">
+        <h2><span class="num">5</span> מקדמה והוצאות <small class="tag">לטופס ההתחשבנות</small></h2>
+        <div class="grid">
+          <label>סכום המקדמה שנמשכה <input name="advance" inputmode="decimal" dir="ltr"></label>
+          <label>מטבע <span class="cur-slot" data-name="advanceCurrency" data-default="USD"></span></label>
+        </div>
+        <p class="note">ממלאים רק את מה שרלוונטי. כל הוצאה נרשמת בשורה משלה בטבלה של הטופס.</p>
+        <div class="expenses" id="expenses"></div>
+
+        <div class="receipts">
+          <h3>קבלות</h3>
+          <p class="note">מצרפים צילומים או קובצי PDF של הקבלות, והם יתווספו בסוף הטופס, 4 קבלות בכל עמוד. הקבצים לא עולים לשום מקום – הכל נשאר במחשב או בטלפון שלך.</p>
+          <label class="drop" id="drop">
+            <input type="file" id="receiptInput" accept="image/*,application/pdf" multiple hidden>
+            <span class="drop-icon">📎</span>
+            <span><strong>הוספת קבלות</strong><small>לחיצה לבחירת קבצים או צילום, או גרירה לכאן</small></span>
+          </label>
+          <ul class="receipt-list" id="receiptList"></ul>
+        </div>
+      </section>
+
+      <!-- 6. Sign -->
+      <section class="card">
+        <h2><span class="num" id="signNum">6</span> תאריך וחתימה</h2>
+        <div class="grid">
+          <label>תאריך מילוי <input name="fillDate" type="date"></label>
+        </div>
+        <div class="sig-wrap">
+          <canvas id="sig" aria-label="משטח חתימה"></canvas>
+          <span class="sig-placeholder">חתמו כאן עם העכבר או האצבע</span>
+          <button type="button" class="link" id="sigClear">ניקוי</button>
+        </div>
+      </section>
+
+      <section class="card actions">
+        <div id="missing" class="missing" hidden></div>
+        <div class="buttons" id="buttons"></div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </form>
+
+    <footer class="foot">הטפסים המקוריים לא משתנים. האתר רק כותב את התשובות במקומות המתאימים.</footer>
+  </main>
+
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/fontkit.umd.min.js"></script>
+  <script src="fill.js?v=16"></script>
+  <script src="app.js?v=16"></script>
+</body>
+</html>
